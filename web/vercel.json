@@ -8,6 +8,7 @@
     "api/gpt.js": { "maxDuration": 300 },
     "api/register.js": { "maxDuration": 15 },
     "api/release.js": { "maxDuration": 15 },
+    "api/download.js": { "maxDuration": 15 },
     "api/releases.js": { "maxDuration": 15 },
     "api/geo.js": { "maxDuration": 5 },
     "api/health.js": { "maxDuration": 5 }
@@ -18,7 +19,10 @@
     { "source": "/mcp/:code", "destination": "/api/mcp?code=:code" },
     { "source": "/api/gpt/openapi.json", "destination": "/api/gpt?op=openapi" },
     { "source": "/api/gpt/tools", "destination": "/api/gpt?op=tools" },
-    { "source": "/api/gpt/call", "destination": "/api/gpt?op=call" }
+    { "source": "/api/gpt/call", "destination": "/api/gpt?op=call" },
+    { "source": "/api/download/:tag/:file", "destination": "/api/download?tag=:tag&file=:file" },
+    { "source": "/indir", "destination": "/api/download?tag=latest&file=arm64-v8a" },
+    { "source": "/download", "destination": "/api/download?tag=latest&file=arm64-v8a" }
   ],
   "headers": [
     {

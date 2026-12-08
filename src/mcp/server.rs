@@ -403,7 +403,7 @@ pub fn handle_message(msg: &J, info: &J, call: &mut dyn FnMut(&str, J) -> ToolRe
             let mut r = ok(json!({
                 "protocolVersion": version,
                 "capabilities": { "tools": { "listChanged": false } },
-                "serverInfo": { "name": "rustudio", "title": "RuStudio", "version": env!("CARGO_PKG_VERSION") },
+                "serverInfo": { "name": "rustudio", "title": "PortStudio", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": instructions(info),
             }));
             r.initialized = Some(client);
@@ -431,7 +431,7 @@ pub fn handle_message(msg: &J, info: &J, call: &mut dyn FnMut(&str, J) -> ToolRe
 fn instructions(info: &J) -> String {
     let place = info.get("title").and_then(|t| t.as_str()).unwrap_or("?");
     format!(
-        "This is one open RuStudio window (pid {}, \"{place}\"): a native Roblox Studio. Tools act on it live: \
+        "This is one open PortStudio window (pid {}, \"{place}\"): a native Roblox Studio. Tools act on it live: \
          the Explorer tree, properties, scripts and Luau in the edit DataModel, Play / Run and their DataModels, Output, \
          screenshots, and a live Team Create session when one is open. Paths are GetFullName paths (\"Workspace.Map.Door\"). \
          Writes are undoable (undo). On a live Team Create place, writes reach every collaborator and script edits become \

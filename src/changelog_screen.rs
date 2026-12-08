@@ -1,6 +1,6 @@
 //! Fullscreen post-update GitHub Changelog screen.
 //!
-//! Shown once after the user upgrades Rustudio to a newer version (never on
+//! Shown once after the user upgrades PortStudio to a newer version (never on
 //! brand-new fresh installs). Fetches the matching GitHub Release body in a
 //! background thread and renders its Markdown cleanly in a touch-friendly
 //! fullscreen overlay. If no matching release exists, the release body is
@@ -14,11 +14,11 @@ use egui::{Color32, CornerRadius, FontId, RichText, Sense, Stroke, Vec2};
 
 use crate::studio_ui::theme;
 
-/// RuStudio Modded's update server (web/api/releases.js): GitHub's release list
+/// PortStudio's update server (web/api/releases.js): GitHub's release list
 /// for the repository set there (GITHUB_REPO), passed through unchanged and
 /// cached, so the repository can change without an app update and phones never
 /// hit GitHub's per-IP API limit.
-const RELEASES_FEED: &str = "https://rustudio-modded.vercel.app/api/releases";
+const RELEASES_FEED: &str = "https://portstudio-app.vercel.app/api/releases";
 const ANIM_DURATION_SECS: f32 = 0.22;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -127,7 +127,7 @@ pub fn should_show_post_update_changelog(
     }
 }
 
-/// Heuristic check for whether this device already has persisted Rustudio user
+/// Heuristic check for whether this device already has persisted PortStudio user
 /// data from a previous installation (distinguishing an upgrade from `r4` vs. a
 /// brand-new fresh install).
 pub fn has_existing_user_data() -> bool {
@@ -259,12 +259,12 @@ impl ChangelogScreen {
                     ui.set_width(col_w);
                     ui.multiply_opacity(anim);
 
-                    // ---- Header: Rustudio logo + "What's New in Rustudio {version}" ----
+                    // ---- Header: PortStudio logo + "What's New in PortStudio {version}" ----
                     ui.vertical_centered(|ui| {
                         crate::icons::logo(ui, 44.0);
                         ui.add_space(10.0);
                         ui.label(
-                            RichText::new(format!("What's New in Rustudio {}", release.version))
+                            RichText::new(format!("What's New in PortStudio {}", release.version))
                                 .size(24.0)
                                 .strong()
                                 .color(pal.text),

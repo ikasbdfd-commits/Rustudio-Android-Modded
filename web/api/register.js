@@ -1,9 +1,9 @@
-// POST   /api/register  {key, tunnelUrl, token}  RuStudio announces where it is
+// POST   /api/register  {key, tunnelUrl, token}  PortStudio announces where it is
 //                                                (src/mcp/tunnel.rs: at start, every
 //                                                30 minutes and on every change)
-// DELETE /api/register?key=<code>                RuStudio stopped its public access
+// DELETE /api/register?key=<code>                PortStudio stopped its public access
 //
-// The key is RuStudio's connect code; the permanent MCP URL for it is
+// The key is PortStudio's connect code; the permanent MCP URL for it is
 // https://<this site>/api/mcp/<key>.
 
 import { CODE_RE, CORS, deleteRoute, json, rateLimited, saveRoute, tunnelUrlAllowed } from "./_lib.js";

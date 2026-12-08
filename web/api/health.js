@@ -8,11 +8,11 @@ export default {
     return new Response(
       JSON.stringify({
         ok: true,
-        service: "rustudio-modded",
+        service: "portstudio",
         relay: {
           storage: Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_KEY && process.env.RELAY_DB_SECRET),
         },
-        updates: { configured: Boolean(repo()) },
+        updates: { configured: Boolean(repo()), token: Boolean(process.env.GITHUB_TOKEN) },
         time: new Date().toISOString(),
       }),
       { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" } },

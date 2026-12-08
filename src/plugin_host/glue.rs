@@ -4,7 +4,7 @@
 use crate::app::{Editor, Level};
 
 impl Editor {
-    /// Registers Rustudio's default suite of modular native Rust plugins into
+    /// Registers PortStudio's default suite of modular native Rust plugins into
     /// `self.plugins` and synchronizes which built-in native plugins are loaded
     /// against `self.builtin_tools`.
     pub fn init_native_plugin_suite(&mut self) {

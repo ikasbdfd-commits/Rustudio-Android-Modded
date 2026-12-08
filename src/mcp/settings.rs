@@ -16,11 +16,11 @@ pub const DEFAULT_PORT: u16 = 44755;
 /// window listens there).
 pub const PORT_TRIES: u16 = 20;
 /// Default public relay base URL used for permanent MCP links and ChatGPT Connect Codes
-/// (RuStudio Modded's relay: web/ in this repository, deployed on Vercel).
-pub const DEFAULT_RELAY_URL: &str = "https://rustudio-modded.vercel.app";
+/// (PortStudio's relay: web/ in this repository, deployed on Vercel).
+pub const DEFAULT_RELAY_URL: &str = "https://portstudio-app.vercel.app";
 /// Earlier default relays: settings saved with one of these move to
 /// [`DEFAULT_RELAY_URL`] when loaded (a relay the person typed in is kept).
-const LEGACY_RELAY_URLS: &[&str] = &["https://rustudio-mcp.vercel.app"];
+const LEGACY_RELAY_URLS: &[&str] = &["https://rustudio-mcp.vercel.app", "https://rustudio-modded.vercel.app"];
 /// Exact character length of a generated permanent connect code (`rs_` + 97 alphanumeric chars).
 pub const CONNECT_CODE_LEN: usize = 100;
 /// Prefix for generated permanent connect codes.
@@ -153,7 +153,7 @@ pub struct McpSettings {
     /// Permanent 100-character URL-safe connect code (`rs_` + 97 random alphanumeric chars).
     #[serde(default)]
     pub connect_code: String,
-    /// Base URL of the Rustudio MCP relay (e.g. `https://rustudio-modded.vercel.app`).
+    /// Base URL of the PortStudio MCP relay (e.g. `https://portstudio-app.vercel.app`).
     #[serde(default = "default_relay_url")]
     pub relay_url: String,
     pub groups: Groups,

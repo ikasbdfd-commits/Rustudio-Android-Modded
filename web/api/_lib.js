@@ -1,7 +1,7 @@
-// Shared code for the RuStudio MCP relay (files starting with "_" are not
+// Shared code for the PortStudio MCP relay (files starting with "_" are not
 // deployed as functions).
 //
-// What the relay keeps, per connect code, is where that phone's RuStudio is
+// What the relay keeps, per connect code, is where that phone's PortStudio is
 // reachable right now (its public tunnel URL) and the MCP bearer token to
 // call it with. Nothing is kept in the clear:
 //   - the row's id is SHA-256("rustudio-relay/id/" + code), so the store
@@ -9,8 +9,8 @@
 //   - the content is AES-256-GCM encrypted with a key derived (HKDF-SHA-256)
 //     from the connect code itself, so a copy of the whole store opens
 //     nothing without each code.
-// The connect code is RuStudio's 100-character random secret (Settings > MCP
-// > Public access); whoever has it can use that RuStudio, as with any MCP URL.
+// The connect code is PortStudio's 100-character random secret (Settings > MCP
+// > Public access); whoever has it can use that PortStudio, as with any MCP URL.
 //
 // Storage is a Postgres table (Supabase) closed to every API role: the relay
 // calls three SECURITY DEFINER functions (relay_put / relay_get /
@@ -23,10 +23,10 @@
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
-/** RuStudio's connect codes: 100 URL-safe characters (accept 32..256). */
+/** PortStudio's connect codes: 100 URL-safe characters (accept 32..256). */
 export const CODE_RE = /^[A-Za-z0-9_-]{32,256}$/;
 
-/** Hosts a RuStudio tunnel may live on (the relay is not an open proxy). */
+/** Hosts a PortStudio tunnel may live on (the relay is not an open proxy). */
 const DEFAULT_TUNNEL_HOSTS = [
   "loca.lt",
   "localtunnel.me",
@@ -105,7 +105,7 @@ export function tunnelUrlAllowed(raw) {
   return [...DEFAULT_TUNNEL_HOSTS, ...extra].some((h) => host === h || host.endsWith("." + h));
 }
 
-/** Stores (encrypted) where the RuStudio with this code is reachable. */
+/** Stores (encrypted) where the PortStudio with this code is reachable. */
 export async function saveRoute(code, route) {
   const id = await routeId(code);
   const iv = crypto.getRandomValues(new Uint8Array(12));

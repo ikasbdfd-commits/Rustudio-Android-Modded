@@ -1,4 +1,4 @@
-//! Rustudio logo, bundled primitive artwork, and Tabler class glyphs.
+//! PortStudio logo, bundled primitive artwork, and Tabler class glyphs.
 
 use egui::{Painter, Rect, Sense, Vec2};
 
@@ -74,7 +74,7 @@ pub fn rare_splash_logo(ui: &mut egui::Ui, size: f32) {
 /// RGBA pixels of the logo for the window icon.
 pub fn logo_rgba(size: u32) -> Vec<u8> {
     let image = image::load_from_memory(LOGO_PNG)
-        .expect("embedded Rustudio icon must be a valid PNG")
+        .expect("embedded PortStudio icon must be a valid PNG")
         .to_rgba8();
     image::imageops::resize(&image, size, size, image::imageops::FilterType::Lanczos3).into_raw()
 }

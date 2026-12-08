@@ -9100,7 +9100,7 @@ mod saved_terrain_tests {
     }
 }
 
-/// Returns whether `uri` points to a local Rustudio generated asset
+/// Returns whether `uri` points to a local PortStudio generated asset
 /// (`rbxtemp://rustudio/...`) or local filesystem path (`file://...` or raw path)
 /// that must be uploaded to Roblox before publishing a place.
 fn is_local_uploadable_uri(uri: &str) -> bool {
@@ -9327,11 +9327,11 @@ pub(crate) fn materialize_local_assets_for_publish_with_dir(
             .filter(|s| !s.is_empty())
             .unwrap_or("ImportedAsset");
         let upload_res = if *kind == "Image" {
-            api.upload_image(display_name, "Uploaded from Rustudio", group_id, filename, mime, &payload)
+            api.upload_image(display_name, "Uploaded from PortStudio", group_id, filename, mime, &payload)
         } else if *kind == "Mesh" {
-            api.upload_mesh(display_name, "Uploaded from Rustudio", group_id, &payload)
+            api.upload_mesh(display_name, "Uploaded from PortStudio", group_id, &payload)
         } else {
-            api.upload_asset(kind, display_name, "Uploaded from Rustudio", group_id, filename, mime, &payload)
+            api.upload_asset(kind, display_name, "Uploaded from PortStudio", group_id, filename, mime, &payload)
         };
         match upload_res {
             Ok(asset_id) => {

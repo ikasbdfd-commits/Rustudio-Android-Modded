@@ -1,14 +1,15 @@
-# RuStudio Modded — website, MCP relay and update server
+# PortStudio — website, MCP relay and update server
 
-Deployed on Vercel at **https://rustudio-modded.vercel.app** (project root: `web/`).
+Deployed on Vercel at **https://portstudio-app.vercel.app** (project root: `web/`).
 
 | Path | What it does |
 |---|---|
 | `/` | Landing page (TR / EN). The first visit picks the language from the visitor's country (`/api/geo`); the switch at the top changes it. |
-| `/api/mcp/<connect code>` | The permanent MCP URL for one RuStudio. Works as a custom connector in Claude, ChatGPT (developer mode) and any Streamable HTTP MCP client, with no sign-in. Forwards to the phone's current tunnel and adds the app's bearer token. |
+| `/api/mcp/<connect code>` | The permanent MCP URL for one PortStudio. Works as a custom connector in Claude, ChatGPT (developer mode) and any Streamable HTTP MCP client, with no sign-in. Forwards to the phone's current tunnel and adds the app's bearer token. |
 | `/api/gpt/openapi.json`, `/api/gpt/tools`, `/api/gpt/call` | ChatGPT Custom GPT (Actions) bridge for accounts without MCP connectors: import the schema, then paste the Connect Code in the chat. |
-| `/api/register` | `POST {key, tunnelUrl, token}` / `DELETE ?key=`: RuStudio announces or withdraws its tunnel (`src/mcp/tunnel.rs`). |
-| `/api/release`, `/api/releases` | The in-app updater's feed (`src/update.rs`, `src/changelog_screen.rs`): GitHub's release JSON for `GITHUB_REPO`, passed through and cached. |
+| `/api/register` | `POST {key, tunnelUrl, token}` / `DELETE ?key=`: PortStudio announces or withdraws its tunnel (`src/mcp/tunnel.rs`). |
+| `/api/release`, `/api/releases` | The in-app updater's feed (`src/update.rs`, `src/changelog_screen.rs`): the releases of the private repository `GITHUB_REPO`, with every download link on this site. |
+| `/api/download/<tag>/<file>`, `/indir` | Downloads: redirects to a short-lived signed file URL, so the repository stays private. `/indir` is the newest arm64 APK. |
 | `/api/health` | Liveness and configuration check (no secrets). |
 
 ## Security

@@ -1,14 +1,10 @@
 name: Android APK Build
 
 on:
+  # Builds only for a release tag (vX.Y.Z) or by hand: the repository is
+  # private, so Actions minutes are counted.
   push:
-    branches: [main]
     tags: ["v*"]
-    paths-ignore:
-      - "CHANGELOG.md"
-      - "**/*.md"
-      # The website / MCP relay / update server (deployed by Vercel).
-      - "web/**"
   workflow_dispatch:
 
 permissions:
@@ -713,5 +709,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --title "Rustudio $TAG" --generate-notes
+            gh release create "$TAG" "${FILES[@]}" --title "PortStudio $TAG" --generate-notes
           fi

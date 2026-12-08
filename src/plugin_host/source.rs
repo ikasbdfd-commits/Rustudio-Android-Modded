@@ -44,7 +44,7 @@ pub enum PluginSource {
     /// A Roblox Studio built-in plugin from
     /// `<Studio>/BuiltInPlugins/Optimized_Embedded_Signature/<Name>.rbxm`.
     BuiltIn(PathBuf),
-    /// A Rustudio-shipped Luau/Vide built-in plugin from `plugins/` (a single
+    /// A PortStudio-shipped Luau/Vide built-in plugin from `plugins/` (a single
     /// `.luau`/`.lua`/`.rbxm`/`.rbxmx` file or a plugin directory with
     /// `init.server.luau` / `init.luau` + `ModuleScript`s and shared `_packages/`).
     Bundled(PathBuf),
@@ -58,14 +58,14 @@ pub enum PluginSource {
 }
 
 impl PluginSource {
-    /// Whether this is a built-in plugin (Roblox Studio's or Rustudio's own
+    /// Whether this is a built-in plugin (Roblox Studio's or PortStudio's own
     /// bundled suite: higher security identity 6, RobloxPluginGuiService
     /// widgets, not copied into Play DataModels).
     pub fn is_builtin(&self) -> bool {
         matches!(self, PluginSource::BuiltIn(_) | PluginSource::Bundled(_) | PluginSource::Native(_))
     }
 
-    /// Whether this is a Rustudio-bundled Luau plugin.
+    /// Whether this is a PortStudio-bundled Luau plugin.
     pub fn is_bundled(&self) -> bool {
         matches!(self, PluginSource::Bundled(_))
     }
@@ -342,7 +342,7 @@ const WEB_BUNDLED_PLUGINS: &[(&str, &[(&str, &str)])] = &[
     ("WindControl", &[("init.server.luau", include_str!("../../plugins/WindControl/init.server.luau"))]),
 ];
 
-/// Discovers Rustudio's bundled Luau/Vide built-in plugin suite directory, if
+/// Discovers PortStudio's bundled Luau/Vide built-in plugin suite directory, if
 /// present on disk:
 /// 1. `RUSTUDIO_SUITE_PLUGINS_DIR` env override
 /// 2. `<exe_dir>/plugins`, `<exe_dir>/../Resources/plugins` (macOS `.app`),
@@ -388,7 +388,7 @@ pub fn rustudio_suite_plugins_dir() -> Option<PathBuf> {
     }
 }
 
-/// Lists Rustudio bundled Luau plugins in `dir`, sorted case-insensitively.
+/// Lists PortStudio bundled Luau plugins in `dir`, sorted case-insensitively.
 /// Each top-level `.luau` / `.lua` / `.rbxm` / `.rbxmx` file or subdirectory
 /// (ignoring hidden entries and `_packages`) becomes a `PluginSource::Bundled`.
 pub fn bundled_dir_order(dir: &Path) -> Result<Vec<PluginSource>, String> {
@@ -436,7 +436,7 @@ fn has_directory_entry_script(dir: &Path) -> bool {
         .any(|n| dir.join(n).is_file())
 }
 
-/// Decodes a Rustudio bundled Luau plugin from a single file or a directory.
+/// Decodes a PortStudio bundled Luau plugin from a single file or a directory.
 ///
 /// Directory layout:
 /// - `init.server.luau` / `init.luau` / `Main.server.luau` becomes the root

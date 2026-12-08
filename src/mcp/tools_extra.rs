@@ -53,7 +53,7 @@ pub static EXTRA_TOOLS: &[ToolDef] = &[
     xtool!("create_experience_event", Edit, true, true, "Creates a new Experience Event (title, subtitle, description, category, start_utc, end_utc, published).", r#"{"title": {"type": "string"}, "subtitle": {"type": "string"}, "description": {"type": "string"}, "category": {"type": "string"}, "start_utc": {"type": "string"}, "end_utc": {"type": "string"}, "published": {"type": "boolean"}}"#, ["title"]),
     xtool!("update_experience_event", Edit, true, true, "Updates an existing Experience Event by title or path.", r#"{"title": {"type": "string"}, "subtitle": {"type": "string"}, "description": {"type": "string"}, "category": {"type": "string"}, "start_utc": {"type": "string"}, "end_utc": {"type": "string"}, "published": {"type": "boolean"}}"#, ["title"]),
     xtool!("delete_experience_event", Edit, true, true, "Deletes an Experience Event by title.", r#"{"title": {"type": "string"}}"#, ["title"]),
-    xtool!("open_experience_settings", Edit, true, false, "Opens the Experience Settings modal window in Rustudio.", r#"{}"#, []),
+    xtool!("open_experience_settings", Edit, true, false, "Opens the Experience Settings modal window in PortStudio.", r#"{}"#, []),
     xtool!("set_avatar_type", Edit, true, true, "Sets StarterPlayer.GameSettingsAvatar (0=R6, 1=R15, 2=PlayerChoice).", r#"{"avatar_type": {"type": "integer"}}"#, ["avatar_type"]),
     xtool!("set_world_gravity", Edit, true, true, "Sets Workspace.Gravity (default 196.2).", r#"{"gravity": {"type": "number"}}"#, ["gravity"]),
     xtool!("set_walk_speed", Edit, true, true, "Sets StarterPlayer.CharacterWalkSpeed (default 16).", r#"{"speed": {"type": "number"}}"#, ["speed"]),

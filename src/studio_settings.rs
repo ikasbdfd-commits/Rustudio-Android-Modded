@@ -147,14 +147,14 @@ pub struct Def {
 /// The dialog's Roblox Studio pages in order.
 pub const PAGES: &[&str] = &["Studio", "Selection", "Script Editor", "Diagnostics", "Network", "Physics", "Rendering"];
 
-/// Dedicated Rustudio sub-pages displayed beneath the `RUSTUDIO` sidebar header.
+/// Dedicated PortStudio sub-pages displayed beneath the `RUSTUDIO` sidebar header.
 pub const RUSTUDIO_THEMES_PAGE: usize = PAGES.len();
 pub const RUSTUDIO_PERF_PAGE: usize = PAGES.len() + 1;
 pub const RUSTUDIO_CONTROLS_PAGE: usize = PAGES.len() + 2;
 pub const RUSTUDIO_PLUGINS_PAGE: usize = PAGES.len() + 3;
 pub const RUSTUDIO_GENERAL_PAGE: usize = PAGES.len() + 4;
 
-/// Backwards-compatible alias for the first Rustudio settings page.
+/// Backwards-compatible alias for the first PortStudio settings page.
 pub const RUSTUDIO_PAGE: usize = RUSTUDIO_THEMES_PAGE;
 const RUSTUDIO_PAGE_NAME: &str = "rustudio";
 
@@ -1026,7 +1026,7 @@ impl Dialog {
                         let (hdr_r, _) = ui.allocate_exact_size(Vec2::new(row_w, 20.0), Sense::hover());
                         let mut job = egui::text::LayoutJob::default();
                         job.append(
-                            "RUSTUDIO",
+                            "PORTSTUDIO",
                             0.0,
                             egui::TextFormat {
                                 font_id: FontId::new(10.5, egui::FontFamily::Name("bold".into())),
@@ -1178,7 +1178,7 @@ impl Dialog {
         if page == "Rendering" {
             ui.horizontal_wrapped(|ui| {
                 ui.label(egui::RichText::new("3D Render Scale, Anti-Aliasing, Quality Presets & Performance Overlay:").small().color(t.text_muted));
-                if ui.button("Open Rustudio Performance →").clicked() {
+                if ui.button("Open PortStudio Performance →").clicked() {
                     self.page = RUSTUDIO_PERF_PAGE;
                 }
             });
@@ -1572,7 +1572,7 @@ fn push_discord_ui_action(action: DiscordUiAction) {
 
 const DESC_FONT: f32 = 11.0;
 
-// ------------------------------------------------------------------ Rustudio Pages
+// ------------------------------------------------------------------ PortStudio Pages
 
 impl Dialog {
     /// Dedicated Themes page: Import/Export XML action bar, Built-in Themes grid
@@ -2976,7 +2976,7 @@ mod tests {
         );
         set("PhysicsSettings", "AllowSleep", Val::Bool(orig_allow_sleep));
 
-        // 2. Rustudio grid (Performance -> Graphics quality): collapse -> expand -> open dropdown popup
+        // 2. PortStudio grid (Performance -> Graphics quality): collapse -> expand -> open dropdown popup
         dlg.open_at("Performance", true);
         step(&ctx, &mut dlg, &mut time, vec![]);
         step(&ctx, &mut dlg, &mut time, vec![]);

@@ -1,11 +1,11 @@
-// GET /api/release  ->  GitHub's "latest release" JSON for GITHUB_REPO
-// (never a draft or pre-release). RuStudio's update screen reads it
-// (src/update.rs FEED): tag_name, assets[].browser_download_url, body, html_url.
+// GET /api/release  ->  the latest release (never a draft or pre-release),
+// with every download link on this site. PortStudio's update screen reads it
+// (src/update.rs FEED): tag_name, assets[].browser_download_url, body.
 
-import { passthrough } from "./_github.js";
+import { feed } from "./_github.js";
 
 export default {
-  fetch() {
-    return passthrough("/releases/latest");
+  fetch(request) {
+    return feed("/releases/latest", new URL(request.url).origin);
   },
 };

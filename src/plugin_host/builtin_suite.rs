@@ -1,4 +1,4 @@
-//! Modular Built-in Suite registrations for Rustudio's native Rust Studio tools.
+//! Modular Built-in Suite registrations for PortStudio's native Rust Studio tools.
 //!
 //! Each native Rust tool registers as a first-class [`NativePlugin`] entry in
 //! [`super::native::NativePluginHost`] so it appears in **Plugins → Manage

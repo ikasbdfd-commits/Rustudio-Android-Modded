@@ -1431,7 +1431,7 @@ impl Editor {
                 self.mcp_writable_extra()?;
                 let sg = self.mcp_service("StarterGui");
                 let name = s(a, "name").unwrap_or("MainHUD");
-                let title = s(a, "title").unwrap_or("RuStudio Game");
+                let title = s(a, "title").unwrap_or("PortStudio Game");
                 let gui = self.game.doc.insert(sg, InstanceBuilder::new("ScreenGui").with_name(name));
                 let bar = self.game.doc.insert(gui, InstanceBuilder::new("Frame").with_name("TopBar"));
                 let _ = self.game.doc.insert(bar, InstanceBuilder::new("UICorner").with_name("UICorner"));

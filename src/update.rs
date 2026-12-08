@@ -18,13 +18,13 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 /// GitHub's latest release: never a draft or a pre-release, so a stable
 /// build is only ever offered stable releases.
 ///
-/// Asked through RuStudio Modded's update server (web/api/release.js), which
+/// Asked through PortStudio Modded's update server (web/api/release.js), which
 /// passes GitHub's answer for its configured repository (GITHUB_REPO) through
 /// unchanged and cached: publishing a release in that repository reaches
 /// every installed app, and the repository can change without an app update.
-const FEED: &str = "https://rustudio-modded.vercel.app/api/release";
+const FEED: &str = "https://portstudio-app.vercel.app/api/release";
 /// Where "Open on GitHub" goes when a release doesn't say.
-const RELEASES_PAGE: &str = "https://rustudio-modded.vercel.app/";
+const RELEASES_PAGE: &str = "https://portstudio-app.vercel.app/";
 const SNOOZE: Duration = Duration::from_secs(12 * 3600);
 
 #[derive(Clone)]
@@ -261,7 +261,7 @@ impl Updater {
                 let bg_resp = ui.allocate_rect(screen, Sense::click_and_drag());
                 ui.painter().rect_filled(bg_resp.rect, 0.0, pal.canvas);
 
-                // Top-left Rustudio brand lockup (own bundled app icon + bold "rustudio").
+                // Top-left PortStudio brand lockup (own bundled app icon + bold "rustudio").
                 let brand_pos = screen.min + Vec2::new(18.0, 14.0);
                 let brand_rect = egui::Rect::from_min_size(brand_pos, Vec2::new(180.0, 28.0));
                 ui.scope_builder(egui::UiBuilder::new().max_rect(brand_rect), |ui| {
@@ -269,7 +269,7 @@ impl Updater {
                         ui.spacing_mut().item_spacing.x = 8.0;
                         crate::icons::logo(ui, 22.0);
                         ui.label(
-                            RichText::new("rustudio")
+                            RichText::new("PortStudio")
                                 .size(15.5)
                                 .strong()
                                 .color(pal.text),
@@ -298,7 +298,7 @@ impl Updater {
                                 ui.set_width(card_w);
                                 ui.spacing_mut().item_spacing = Vec2::new(8.0, 0.0);
 
-                                // Centered Rustudio app icon.
+                                // Centered PortStudio app icon.
                                 crate::icons::logo(ui, 52.0);
                                 ui.add_space(14.0);
 
@@ -306,12 +306,12 @@ impl Updater {
                                 let (heading, subtitle, heading_col) = match &stage {
                                     Stage::Available(_) => (
                                         "Update Available",
-                                        "A new version of Rustudio is ready to install.",
+                                        "A new version of PortStudio is ready to install.",
                                         pal.text,
                                     ),
                                     Stage::Downloading(_) => (
                                         "Downloading Update",
-                                        "Downloading the latest version of Rustudio…",
+                                        "Downloading the latest version of PortStudio…",
                                         pal.text,
                                     ),
                                     Stage::Installed(_) => (
@@ -319,7 +319,7 @@ impl Updater {
                                         if cfg!(target_os = "android") {
                                             "Download complete — follow the Android installer prompt."
                                         } else {
-                                            "Restart Rustudio to finish installing the update."
+                                            "Restart PortStudio to finish installing the update."
                                         },
                                         pal.text,
                                     ),
@@ -364,7 +364,7 @@ impl Updater {
                                             ui.vertical(|ui| {
                                                 ui.spacing_mut().item_spacing.y = 3.0;
                                                 ui.label(
-                                                    RichText::new(format!("Rustudio {}", rel.version))
+                                                    RichText::new(format!("PortStudio {}", rel.version))
                                                         .size(16.0)
                                                         .strong()
                                                         .color(pal.text),
@@ -543,7 +543,7 @@ impl Updater {
                                         // Keep download uninterrupted; show subtle status pill.
                                         ui.add_space(4.0);
                                         ui.label(
-                                            RichText::new("Please keep Rustudio open while downloading…")
+                                            RichText::new("Please keep PortStudio open while downloading…")
                                                 .size(12.0)
                                                 .color(pal.text_muted),
                                         );

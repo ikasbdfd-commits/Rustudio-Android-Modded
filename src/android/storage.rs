@@ -244,7 +244,7 @@ fn shared_storage() -> PathBuf {
 }
 
 fn roots(_storage_access: bool) -> Vec<Root> {
-    let mut v = vec![Root { label: "Rustudio", path: super::data_dir() }];
+    let mut v = vec![Root { label: "PortStudio", path: super::data_dir() }];
     let imported = super::data_dir().join("Imported");
     let _ = std::fs::create_dir_all(&imported);
     v.push(Root { label: "Imported", path: imported });
@@ -1044,7 +1044,7 @@ impl Picker {
                                         .show(ui, |ui| {
                                             ui.spacing_mut().item_spacing.y = 2.0;
                                             let btn_w = (sidebar_w - 14.0).min(ui.available_width()).max(72.0);
-                                            // Find most specific matching root so "Imported" highlights instead of "Rustudio".
+                                            // Find most specific matching root so "Imported" highlights instead of "PortStudio".
                                             let active_idx = roots
                                                 .iter()
                                                 .enumerate()

@@ -4031,7 +4031,7 @@ mod tests {
             let payload: Value = serde_json::from_str(&body_str[json_start..json_end]).expect("request json");
             assert_eq!(payload["assetType"], "Animation");
             assert_eq!(payload["displayName"], "Walk Cycle");
-            assert_eq!(payload["description"], "Published from Rustudio");
+            assert_eq!(payload["description"], "Published from PortStudio");
             assert_eq!(payload["creationContext"]["expectedPrice"], 0);
             if body_str.contains("group_clip.rbxm") {
                 assert_eq!(payload["creationContext"]["creator"], json!({ "groupId": "98765" }));
@@ -4048,7 +4048,7 @@ mod tests {
             .upload_asset(
                 "Animation",
                 "Walk Cycle",
-                "Published from Rustudio",
+                "Published from PortStudio",
                 Some(98765),
                 "group_clip.rbxm",
                 "model/x-rbxm",
@@ -4061,7 +4061,7 @@ mod tests {
             .upload_asset(
                 "Animation",
                 "Walk Cycle",
-                "Published from Rustudio",
+                "Published from PortStudio",
                 None,
                 "user_clip.rbxm",
                 "model/x-rbxm",
@@ -4234,7 +4234,7 @@ mod tests {
         let image_id = a
             .upload_image(
                 "HeroAlbedo",
-                "Uploaded from Rustudio",
+                "Uploaded from PortStudio",
                 None,
                 "texture.png",
                 "image/png",
@@ -4322,7 +4322,7 @@ mod tests {
 
         let a = api(&server, None);
         let id = a
-            .upload_mesh("CubeMesh", "Uploaded from Rustudio", None, b"version 2.00\n")
+            .upload_mesh("CubeMesh", "Uploaded from PortStudio", None, b"version 2.00\n")
             .expect("legacy mesh upload should succeed");
         assert_eq!(id, 88990011);
         assert_eq!(server.requests().len(), 1);

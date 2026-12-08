@@ -4820,7 +4820,7 @@ impl Editor {
                     .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
                     .max_width(420.0)
                     .show(ctx, |ui| {
-                        ui.label("Rustudio could not download Roblox Studio's built-in assets (default character, player scripts, fonts, and textures) over the network.");
+                        ui.label("PortStudio could not download Roblox Studio's built-in assets (default character, player scripts, fonts, and textures) over the network.");
                         ui.add_space(6.0);
                         ui.label(egui::RichText::new(err).small().weak());
                         ui.add_space(10.0);
@@ -6426,7 +6426,7 @@ impl RustudioApp {
                 crate::studio_settings::ThemeUiAction::ImportXmlTheme => {
                     let req = Request::new()
                         .set_title("Import XML Theme")
-                        .add_filter("Rustudio XML Theme", &["xml"]);
+                        .add_filter("PortStudio XML Theme", &["xml"]);
                     self.ed.dialogs.start(Purpose::ImportXmlTheme, req, Kind::PickFile);
                 }
                 crate::studio_settings::ThemeUiAction::ExportXmlThemeDocs => {
@@ -6576,7 +6576,7 @@ impl RustudioApp {
                         ui.spacing_mut().item_spacing.x = 6.0;
                         crate::icons::logo(ui, 18.0);
                         ui.label(
-                            RichText::new("rustudio")
+                            RichText::new("PortStudio")
                                 .size(14.0)
                                 .strong()
                                 .color(theme::current().text),
@@ -8301,7 +8301,7 @@ impl Editor {
                     });
                     let pill_size = Vec2::new((text_w + 38.0).max(128.0), 30.0);
                     let (r, resp) = ui.allocate_exact_size(pill_size, Sense::click());
-                    let resp = resp.on_hover_text("Return to Rustudio GUI (Esc)");
+                    let resp = resp.on_hover_text("Return to PortStudio GUI (Esc)");
                     let radius = pill_size.y * 0.5;
                     let down_on = resp.is_pointer_button_down_on();
                     let bg = if down_on {

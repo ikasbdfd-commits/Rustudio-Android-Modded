@@ -2,23 +2,24 @@
   <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
 </p>
 
-<h1 align="center">rustudio (Android)</h1>
+<h1 align="center">PortStudio (Android)</h1>
 
-## RuStudio Modded
+## PortStudio
 
-This is **RuStudio Modded**, a fork of [GoyDevv/Rustudio-Android](https://github.com/GoyDevv/Rustudio-Android).
-Website, downloads and AI setup: **https://rustudio-modded.vercel.app** (Türkçe / English).
+This is **PortStudio**, a fork of [GoyDevv/Rustudio-Android](https://github.com/GoyDevv/Rustudio-Android).
+Website, downloads and AI setup: **https://portstudio-app.vercel.app** (Türkçe / English).
 
 - **Let your AI build the game:** turn on *MCP → Public access* in the app, copy the
-  permanent link (`https://rustudio-modded.vercel.app/api/mcp/<code>`) and add it as a
+  permanent link (`https://portstudio-app.vercel.app/api/mcp/<code>`) and add it as a
   custom connector in Claude, ChatGPT (developer mode) or any MCP client. No sign-in.
 - **Keeps working in the background:** a foreground service keeps the MCP connection
   alive while you chat in your AI app.
 - **Smooth fullscreen Play on Mali / MediaTek phones:** Automatic quality and vsync by
   default, weak-GPU detection for entry and mid-range Mali, a 720p-class 3D view.
-- **Updates from this repository:** the app checks
-  `https://rustudio-modded.vercel.app/api/release`, which serves this repository's
-  latest GitHub Release. Push a `vX.Y.Z` tag and every installed app is offered it.
+- **Updates and downloads from the website:** the app checks
+  `https://portstudio-app.vercel.app/api/release`, which serves this (private)
+  repository's latest GitHub Release with every download link on the website.
+  Push a `vX.Y.Z` tag and every installed app is offered it.
 - The website, MCP relay and update server live in [`web/`](web/README.md).
 
 > Thanks to https://github.com/rippelz/ for his awesome re work in Pc. please check out his repo and support him too, He is bringing it to iOS https://github.com/rustudio-org/rustudio/
@@ -34,7 +35,7 @@ Rustudio is very much a beta/prototype on Android, but provides a portable Roblo
 
 ![Playing a test place in rustudio](docs/images/play.png)
 
-> Contributions are super welcome — **please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing** so your PR follows our architecture, mobile rules, and test checklist. Report bugs and ask for help in [Issues](https://github.com/ikasbdfd-commits/Rustudio-Android-Modded/issues).
+> Contributions are super welcome — **please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing** so your PR follows our architecture, mobile rules, and test checklist. Report bugs and ask for help through https://portstudio-app.vercel.app.
 
 ## Features
 
@@ -51,7 +52,7 @@ Rustudio is very much a beta/prototype on Android, but provides a portable Roblo
 
 ## Download & Install
 
-Prebuilt APKs are available on the [Releases page](https://github.com/ikasbdfd-commits/Rustudio-Android-Modded/releases) (or the download button on https://rustudio-modded.vercel.app). The universal APK carries `arm64-v8a` (64-bit phones and tablets), `armeabi-v7a` (32-bit ARM devices), `x86_64` (emulators and Chromebooks) and `x86` (32-bit x86 emulators and devices); Android installs the best match for the device.
+Prebuilt APKs are available from the download button on https://portstudio-app.vercel.app (or https://portstudio-app.vercel.app/indir for the newest arm64 APK). The universal APK carries `arm64-v8a` (64-bit phones and tablets), `armeabi-v7a` (32-bit ARM devices), `x86_64` (emulators and Chromebooks) and `x86` (32-bit x86 emulators and devices); Android installs the best match for the device.
 
 ### Installing the APK
 

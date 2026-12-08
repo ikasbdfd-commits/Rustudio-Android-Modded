@@ -1149,7 +1149,7 @@ fn slugify_theme_id(name: &str) -> String {
     }
 }
 
-/// Parses and validates a Rustudio XML theme document.
+/// Parses and validates a PortStudio XML theme document.
 /// Any omitted `<Color>` tokens cleanly inherit from `base="dark"` or `base="light"`.
 pub fn parse_xml_theme(xml: &str) -> Result<CustomTheme, String> {
     let cleaned = strip_xml_comments(xml.trim_start_matches('\u{FEFF}'))?;
@@ -1341,7 +1341,7 @@ pub fn generate_xml_documentation() -> String {
   NOTE: This file is itself a valid, immediately importable XML theme!
   ============================================================================
 -->
-<RustudioTheme name="Rustudio Custom Template" base="dark" author="Rustudio" version="1">
+<RustudioTheme name="PortStudio Custom Template" base="dark" author="PortStudio" version="1">
   <Colors>
 "#,
     );

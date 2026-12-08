@@ -7,7 +7,7 @@
 //   POST /api/gpt/call           {connectCode, toolName, arguments}  -> {ok, content, isError}
 //
 // The person pastes their Connect Code into the chat; each call opens an MCP
-// session with their RuStudio through the relay's stored route
+// session with their PortStudio through the relay's stored route
 // (same storage and checks as /api/mcp/<code>).
 
 import { CODE_RE, CORS, forgetCachedRoute, json, loadRoute } from "./_lib.js";
@@ -26,27 +26,27 @@ function op(request) {
 function schema(origin) {
   const codeProp = {
     type: "string",
-    description: "The user's RuStudio Connect Code (starts with rs_, 100 characters) from RuStudio > MCP.",
+    description: "The user's PortStudio Connect Code (starts with rs_, 100 characters) from PortStudio > MCP.",
   };
   const err = {
-    description: "RuStudio is offline or the code is wrong",
+    description: "PortStudio is offline or the code is wrong",
     content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } },
   };
   return {
     openapi: "3.1.0",
     info: {
-      title: "RuStudio",
+      title: "PortStudio",
       version: "1.0.0",
       description:
-        "Build and edit Roblox places in the user's RuStudio (Android) through its MCP tools. Ask the user for their Connect Code once, list the tools, then call them.",
+        "Build and edit Roblox places in the user's PortStudio (Android) through its MCP tools. Ask the user for their Connect Code once, list the tools, then call them.",
     },
     servers: [{ url: origin }],
     paths: {
       "/api/gpt/tools": {
         post: {
           operationId: "listTools",
-          summary: "List RuStudio's tools",
-          description: "Returns every tool the user's RuStudio exposes, with its input schema. Call this first.",
+          summary: "List PortStudio's tools",
+          description: "Returns every tool the user's PortStudio exposes, with its input schema. Call this first.",
           requestBody: {
             required: true,
             content: {
@@ -67,8 +67,8 @@ function schema(origin) {
       "/api/gpt/call": {
         post: {
           operationId: "callTool",
-          summary: "Call one RuStudio tool",
-          description: "Runs a tool from listTools in the user's open RuStudio with JSON arguments matching its input schema.",
+          summary: "Call one PortStudio tool",
+          description: "Runs a tool from listTools in the user's open PortStudio with JSON arguments matching its input schema.",
           requestBody: {
             required: true,
             content: {
@@ -116,7 +116,7 @@ function schema(origin) {
   };
 }
 
-/** One JSON-RPC message to RuStudio; the answer may be JSON or SSE. */
+/** One JSON-RPC message to PortStudio; the answer may be JSON or SSE. */
 async function rpc(route, sessionId, message, signal) {
   const headers = {
     "content-type": "application/json",
@@ -154,7 +154,7 @@ async function rpc(route, sessionId, message, signal) {
   return { status: res.status, session, body };
 }
 
-const OFFLINE = "RuStudio is offline. Open RuStudio on the phone, top bar > MCP > turn on Public access, then try again.";
+const OFFLINE = "PortStudio is offline. Open PortStudio on the phone, top bar > MCP > turn on Public access, then try again.";
 
 export default {
   async fetch(request) {
@@ -177,7 +177,7 @@ export default {
     }
     const code = String(body?.connectCode || "").trim();
     if (!CODE_RE.test(code)) {
-      return json({ ok: false, error: "That Connect Code isn't valid. Copy it again from RuStudio > MCP." }, 400);
+      return json({ ok: false, error: "That Connect Code isn't valid. Copy it again from PortStudio > MCP." }, 400);
     }
     const action = which === "tools" || body?.action === "list_tools" ? "list" : "call";
     const toolName = typeof body?.toolName === "string" ? body.toolName.trim() : "";
@@ -219,15 +219,15 @@ export default {
           ? { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }
           : { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: toolName, arguments: args } };
       const res = await rpc(route, init.session, message, signal);
-      if (res.body?.error) return json({ ok: false, toolName, error: res.body.error.message || "RuStudio returned an error." }, 502);
+      if (res.body?.error) return json({ ok: false, toolName, error: res.body.error.message || "PortStudio returned an error." }, 502);
       const result = res.body?.result;
-      if (!result) return json({ ok: false, error: `Unexpected answer from RuStudio (HTTP ${res.status}).` }, 502);
+      if (!result) return json({ ok: false, error: `Unexpected answer from PortStudio (HTTP ${res.status}).` }, 502);
       if (action === "list") return json({ ok: true, tools: result.tools || [] });
       return json({ ok: true, toolName, isError: Boolean(result.isError), content: result.content || [] });
     } catch (e) {
       forgetCachedRoute(id);
       const timedOut = e?.name === "TimeoutError" || e?.name === "AbortError";
-      return json({ ok: false, error: timedOut ? "RuStudio took too long to answer." : OFFLINE }, timedOut ? 504 : 503);
+      return json({ ok: false, error: timedOut ? "PortStudio took too long to answer." : OFFLINE }, timedOut ? 504 : 503);
     }
   },
 };

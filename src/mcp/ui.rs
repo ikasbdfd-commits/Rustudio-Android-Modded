@@ -766,10 +766,10 @@ impl Editor {
                             status_pill(ui, "1", alpha_tint(t.accent, 36), t.accent);
                             ui.vertical(|ui| {
                                 ui.label(RichText::new("Name").small().color(t.text_dim));
-                                ui.label(RichText::new("Rustudio").monospace().strong().color(t.text));
+                                ui.label(RichText::new("PortStudio").monospace().strong().color(t.text));
                             });
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                copy_button(ui, t, "claude_name", "Copy", "Rustudio", false);
+                                copy_button(ui, t, "claude_name", "Copy", "PortStudio", false);
                             });
                         });
                     });
@@ -794,7 +794,7 @@ impl Editor {
                 }
                 ClientGuide::ChatGpt => {
                     ui.label(
-                        RichText::new("Connect Rustudio to ChatGPT either as a native MCP Connector or via the Rustudio Custom GPT:")
+                        RichText::new("Connect PortStudio to ChatGPT either as a native MCP Connector or via the PortStudio Custom GPT:")
                             .small()
                             .color(t.text_muted),
                     );
@@ -821,7 +821,7 @@ impl Editor {
                     sub_box_frame(t).show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.vertical(|ui| {
-                                ui.label(RichText::new("Rustudio Custom GPT").size(12.5).strong().color(t.text));
+                                ui.label(RichText::new("PortStudio Custom GPT").size(12.5).strong().color(t.text));
                                 ui.label(
                                     RichText::new("Paste your 100-character Connect Code directly into the chat.")
                                         .small()
@@ -921,7 +921,7 @@ impl Editor {
             .id_salt("mcp_snip_claude_stdio")
             .show(ui, |ui| {
                 ui.label(
-                    RichText::new("Finds any open Rustudio window automatically (recommended on desktop).")
+                    RichText::new("Finds any open PortStudio window automatically (recommended on desktop).")
                         .small()
                         .color(t.text_dim),
                 );
@@ -1109,7 +1109,7 @@ impl Editor {
             if !self.mcp.settings.require_token {
                 ui.add_space(4.0);
                 ui.label(
-                    RichText::new("Without a token, any program on this device can control Rustudio.")
+                    RichText::new("Without a token, any program on this device can control PortStudio.")
                         .small()
                         .color(t.warning),
                 );
@@ -1182,7 +1182,7 @@ impl Editor {
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.label(
-                        RichText::new("All calls are currently allowed until Rustudio closes.")
+                        RichText::new("All calls are currently allowed until PortStudio closes.")
                             .small()
                             .color(t.warning),
                     );

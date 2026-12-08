@@ -1,16 +1,16 @@
 // /api/mcp/<connect code>  (also /mcp/<connect code>)
 //
-// The permanent MCP URL for one RuStudio. Any MCP client that speaks
+// The permanent MCP URL for one PortStudio. Any MCP client that speaks
 // Streamable HTTP uses it as is, with no sign-in: Claude (custom connector),
 // ChatGPT (developer mode connector), Claude Code, Cursor, VS Code, Windsurf,
 // LM Studio, Gemini CLI... Each request is forwarded to the phone's current
-// public tunnel with RuStudio's bearer token added here, so the token never
-// leaves the relay and the client never needs it. When RuStudio is closed or
+// public tunnel with PortStudio's bearer token added here, so the token never
+// leaves the relay and the client never needs it. When PortStudio is closed or
 // offline, clients get a clear MCP error instead of a hang.
 
 import { CODE_RE, CORS, codeFrom, forgetCachedRoute, json, loadRoute } from "./_lib.js";
 
-/** Request headers passed on to RuStudio (everything else is dropped). */
+/** Request headers passed on to PortStudio (everything else is dropped). */
 const FORWARD_REQUEST = ["content-type", "accept", "mcp-session-id", "mcp-protocol-version", "last-event-id"];
 /** Response headers passed back to the client. */
 const FORWARD_RESPONSE = ["content-type", "mcp-session-id", "mcp-protocol-version"];
@@ -18,7 +18,7 @@ const FORWARD_RESPONSE = ["content-type", "mcp-session-id", "mcp-protocol-versio
 const UPSTREAM_TIMEOUT_MS = 290_000;
 
 const OFFLINE_EN =
-  "RuStudio is not reachable right now. On the phone: open RuStudio, top bar > MCP > turn on Public access (the app can then stay in the background). Then try again.";
+  "PortStudio is not reachable right now. On the phone: open PortStudio, top bar > MCP > turn on Public access (the app can then stay in the background). Then try again.";
 
 function rpcId(bodyText) {
   try {
@@ -29,7 +29,7 @@ function rpcId(bodyText) {
   }
 }
 
-/** An MCP-shaped answer for a request that can't reach RuStudio. */
+/** An MCP-shaped answer for a request that can't reach PortStudio. */
 function offline(bodyText, detail, status = 503) {
   const rpc = rpcId(bodyText);
   const message = detail ? `${OFFLINE_EN} (${detail})` : OFFLINE_EN;
@@ -46,12 +46,12 @@ function offline(bodyText, detail, status = 503) {
 
 function statusPage(origin, online) {
   const color = online ? "#22c55e" : "#f97316";
-  const text = online ? "RuStudio is online — this MCP URL is ready." : "RuStudio is offline — open the app and turn on Public access.";
+  const text = online ? "PortStudio is online — this MCP URL is ready." : "PortStudio is offline — open the app and turn on Public access.";
   return new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RuStudio MCP</title>
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PortStudio MCP</title>
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#e5e7eb;font:16px system-ui,sans-serif">
 <div style="max-width:520px;padding:32px;text-align:center"><div style="width:14px;height:14px;border-radius:50%;background:${color};margin:0 auto 16px;box-shadow:0 0 18px ${color}"></div>
-<h1 style="font-size:22px;margin:0 0 8px">RuStudio MCP</h1><p style="color:#9ca3af;margin:0 0 20px">${text}</p>
+<h1 style="font-size:22px;margin:0 0 8px">PortStudio MCP</h1><p style="color:#9ca3af;margin:0 0 20px">${text}</p>
 <p style="color:#9ca3af;font-size:14px">Paste this page's address into Claude, ChatGPT or any MCP client as a custom connector (no sign-in).</p>
 <a style="color:#60a5fa" href="${origin}/">${origin.replace(/^https?:\/\//, "")}</a></div></body>`,
     { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
@@ -64,7 +64,7 @@ export default {
     const url = new URL(request.url);
     const code = codeFrom(request);
     if (!CODE_RE.test(code)) {
-      return json({ error: "not_found", message: "Unknown MCP URL. Copy it again from RuStudio (top bar > MCP)." }, 404);
+      return json({ error: "not_found", message: "Unknown MCP URL. Copy it again from PortStudio (top bar > MCP)." }, 404);
     }
 
     const bodyText = request.method === "GET" || request.method === "HEAD" ? "" : await request.text();
@@ -93,7 +93,7 @@ export default {
     headers.set("user-agent", "rustudio-relay/1.0");
 
     if (browser) {
-      // A person opened the URL: ping RuStudio and show a status page.
+      // A person opened the URL: ping PortStudio and show a status page.
       try {
         const r = await fetch(route.tunnelUrl, {
           method: "POST",
@@ -107,36 +107,51 @@ export default {
       }
     }
 
-    let upstream;
-    try {
-      upstream = await fetch(route.tunnelUrl, {
-        method: request.method,
-        headers,
-        body: bodyText || undefined,
-        redirect: "manual",
-        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-      });
-    } catch (e) {
-      forgetCachedRoute(id);
-      const timedOut = e?.name === "TimeoutError" || e?.name === "AbortError";
-      return offline(bodyText, timedOut ? "timed out" : "tunnel unreachable", timedOut ? 504 : 502);
-    }
-
-    // The tunnel is gone (phone offline, app closed) or answers with its own
-    // error page: say so in MCP terms, and look the route up again next time.
-    // (RuStudio itself never answers 404 on /mcp: a 404 is the tunnel
+    // One attempt through a route: {upstream} or {fail: [detail, status]}.
+    // (PortStudio itself never answers 404 on /mcp: a 404 is the tunnel
     // service saying this tunnel no longer exists.)
-    if ([404, 408, 502, 503, 504].includes(upstream.status)) {
+    const attempt = async (r) => {
+      if (r.token) headers.set("authorization", `Bearer ${r.token}`);
+      try {
+        const upstream = await fetch(r.tunnelUrl, {
+          method: request.method,
+          headers,
+          body: bodyText || undefined,
+          redirect: "manual",
+          signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+        });
+        if ([404, 408, 502, 503, 504].includes(upstream.status)) return { fail: [`tunnel HTTP ${upstream.status}`, 503] };
+        // Never pass a 401 + WWW-Authenticate on: clients would start an
+        // OAuth flow this server doesn't have.
+        if (upstream.status === 401 || upstream.status === 403) {
+          return { fail: ["the app rejected the relay's token; reopen Public access in the app", 503] };
+        }
+        return { upstream };
+      } catch (e) {
+        const timedOut = e?.name === "TimeoutError" || e?.name === "AbortError";
+        return { fail: [timedOut ? "timed out" : "tunnel unreachable", timedOut ? 504 : 502], timedOut };
+      }
+    };
+
+    let result = await attempt(route);
+    if (result.fail) {
       forgetCachedRoute(id);
-      return offline(bodyText, `tunnel HTTP ${upstream.status}`, 503);
+      // The app replaces a dropped tunnel within seconds and re-registers:
+      // read the route again and, if it moved, try the new tunnel once.
+      if (!result.timedOut) {
+        try {
+          const fresh = (await loadRoute(code, { fresh: true })).route;
+          if (fresh?.tunnelUrl && fresh.tunnelUrl !== route.tunnelUrl) result = await attempt(fresh);
+        } catch {
+          /* keep the first failure */
+        }
+      }
     }
-    // RuStudio refused the token (it was rotated and the app hasn't
-    // re-registered yet). Never pass a 401 + WWW-Authenticate on: clients
-    // would start an OAuth flow this server doesn't have.
-    if (upstream.status === 401 || upstream.status === 403) {
+    if (result.fail) {
       forgetCachedRoute(id);
-      return offline(bodyText, "RuStudio rejected the relay's token; reopen Public access in the app", 503);
+      return offline(bodyText, result.fail[0], result.fail[1]);
     }
+    const upstream = result.upstream;
 
     const out = new Headers(CORS);
     for (const h of FORWARD_RESPONSE) {

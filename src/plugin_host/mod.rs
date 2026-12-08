@@ -592,7 +592,7 @@ impl PluginHost {
 
     /// Edit-DataModel ribbon / shortcuts model combining running plugins with
     /// deferred built-in stubs in load order.
-    /// Loads every bundled Rustudio Luau plugin in `dir` that isn't disabled in
+    /// Loads every bundled PortStudio Luau plugin in `dir` that isn't disabled in
     /// the Built-in Suite preferences.
     pub fn load_bundled_dir(&mut self, dir: &std::path::Path) -> Vec<Result<PluginId, String>> {
         match source::bundled_dir_order(dir) {
@@ -612,7 +612,7 @@ impl PluginHost {
         }
     }
 
-    /// Loads Rustudio's bundled Luau plugin suite from `rustudio_suite_plugins_dir()`
+    /// Loads PortStudio's bundled Luau plugin suite from `rustudio_suite_plugins_dir()`
     /// if the directory exists.
     pub fn load_bundled_suite(&mut self) -> Vec<Result<PluginId, String>> {
         if !self.enabled {

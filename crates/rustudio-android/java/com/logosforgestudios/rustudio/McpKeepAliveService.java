@@ -42,9 +42,9 @@ public class McpKeepAliveService extends Service {
 
     private static final String TAG = "RustudioMcp";
     private static final String CHANNEL_ID = "rustudio_mcp_keepalive";
-    private static final String CHANNEL_NAME = "RuStudio MCP server";
+    private static final String CHANNEL_NAME = "PortStudio MCP server";
     private static final String CHANNEL_DESC =
-            "Keeps the MCP connection to your AI app open while RuStudio is in the background";
+            "Keeps the MCP connection to your AI app open while PortStudio is in the background";
     private static final int NOTIFICATION_ID = 0x52534d43;
 
     private PowerManager.WakeLock wakeLock = null;
@@ -184,8 +184,8 @@ public class McpKeepAliveService extends Service {
         } catch (Throwable ignored) {
         }
         builder.setSmallIcon(icon)
-                .setContentTitle("RuStudio MCP is on")
-                .setContentText("Your AI app can keep building while RuStudio is in the background")
+                .setContentTitle("PortStudio MCP is on")
+                .setContentText("Your AI app can keep building while PortStudio is in the background")
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setCategory(Notification.CATEGORY_SERVICE)

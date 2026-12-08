@@ -1061,7 +1061,7 @@ impl Editor {
         #[cfg(target_os = "android")]
         if crate::android::lifecycle::is_backgrounded() {
             return Some(ToolResult::error(
-                "RuStudio is in the background on this phone, so nothing is drawn: screenshots need the app on screen. Other tools (tree, properties, scripts, run_luau, play, read_output) keep working.",
+                "PortStudio is in the background on this phone, so nothing is drawn: screenshots need the app on screen. Other tools (tree, properties, scripts, run_luau, play, read_output) keep working.",
             ));
         }
         if !*requested {

@@ -59,7 +59,7 @@ pub struct LazyManifest {
     pub actions: &'static [LazyAction],
     pub wake: &'static [WakeOn],
     /// True if Studio 0.748 skips this plugin for external users via
-    /// `FStringExternalUserPluginLoadDenyList`. Rustudio keeps it available
+    /// `FStringExternalUserPluginLoadDenyList`. PortStudio keeps it available
     /// lazily instead of dropping it.
     pub studio_deny_listed: bool,
 }

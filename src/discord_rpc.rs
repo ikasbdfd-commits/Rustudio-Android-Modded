@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-/// Public Discord Application ID for Rustudio Android.
+/// Public Discord Application ID for PortStudio Android.
 pub const DISCORD_APP_ID: u64 = 1576945794349662238;
 
 const CALLBACK_POLL_ACTIVE: Duration = Duration::from_millis(75);

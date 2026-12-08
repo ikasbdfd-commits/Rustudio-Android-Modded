@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.0 — PortStudio (2026-12-08)
+
+### MCP stays connected in the background
+- **The public tunnel reopens itself.** The app opened its localtunnel once: when the phone's network napped in the background, the tunnel service dropped the tunnel and the app kept dialing the dead port forever, so the AI's link stayed offline until MCP was toggled. A supervisor now notices a dropped tunnel (8 failed connects in a row, or two failed checks of the public URL a minute apart), opens a new one with backoff, and tells the relay its new URL at once. Idle pool sockets are replaced every 45 s and use TCP keepalive, so half-dead connections never linger; a failed relay registration is retried in 20 s instead of 30 minutes.
+- **The relay retries once** on a fresh route when a call meets a dropped tunnel, so the first call after a reconnect goes through.
+
+### PortStudio
+- The app, its notifications, window and Files-app entries are now **PortStudio**; the site moves to **https://portstudio-app.vercel.app** (the old address keeps working, and saved settings move to the new relay). Data formats, folders and the package id are unchanged, so places, themes and plugins carry over.
+- **Downloads and updates come from the website only:** the repository is private; the site's feed rewrites every download to `/api/download/...`, which redirects to a short-lived signed URL. `/indir` is the newest arm64 APK.
+- Builds run only for `v*` tags (or by hand).
+
 ## v1.2.0 — RuStudio Modded (2026-12-08)
 
 First release of the fork ikasbdfd-commits/Rustudio-Android-Modded. Signed with a new key: uninstall an older rustudio build once before installing it.
