@@ -4,10 +4,6 @@
 
 <h1 align="center">rustudio (Android)</h1>
 
-<p align="center">
-  <a href="https://discord.gg/8EX6cpgsRx"><img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white" alt="Join the rustudio Discord"></a>
-</p>
-
 ## RuStudio Modded
 
 This is **RuStudio Modded**, a fork of [GoyDevv/Rustudio-Android](https://github.com/GoyDevv/Rustudio-Android).
@@ -38,7 +34,7 @@ Rustudio is very much a beta/prototype on Android, but provides a portable Roblo
 
 ![Playing a test place in rustudio](docs/images/play.png)
 
-> Contributions are super welcome — **please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing** so your PR follows our architecture, mobile rules, and test checklist. Come hang out, ask for help or report bugs on the [Discord](https://discord.gg/8EX6cpgsRx).
+> Contributions are super welcome — **please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing** so your PR follows our architecture, mobile rules, and test checklist. Report bugs and ask for help in [Issues](https://github.com/ikasbdfd-commits/Rustudio-Android-Modded/issues).
 
 ## Features
 
