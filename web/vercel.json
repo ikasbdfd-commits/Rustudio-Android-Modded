@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "cleanUrls": true,
+  "regions": ["fra1"],
+  "functions": {
+    "api/mcp.js": { "maxDuration": 300 },
+    "api/gpt.js": { "maxDuration": 300 },
+    "api/register.js": { "maxDuration": 15 },
+    "api/release.js": { "maxDuration": 15 },
+    "api/releases.js": { "maxDuration": 15 },
+    "api/geo.js": { "maxDuration": 5 },
+    "api/health.js": { "maxDuration": 5 }
+  },
+  "rewrites": [
+    { "source": "/api/mcp/:code/:rest*", "destination": "/api/mcp?code=:code" },
+    { "source": "/api/mcp/:code", "destination": "/api/mcp?code=:code" },
+    { "source": "/mcp/:code", "destination": "/api/mcp?code=:code" },
+    { "source": "/api/gpt/openapi.json", "destination": "/api/gpt?op=openapi" },
+    { "source": "/api/gpt/tools", "destination": "/api/gpt?op=tools" },
+    { "source": "/api/gpt/call", "destination": "/api/gpt?op=call" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

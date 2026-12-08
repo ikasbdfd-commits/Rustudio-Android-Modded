@@ -1,0 +1,10 @@
+{
+  "name": "rustudio-modded-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RuStudio Modded: landing page, MCP relay for Claude / ChatGPT / any custom connector, and the in-app update feed.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

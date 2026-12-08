@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuStudio Modded — Roblox Studio on Android, built with AI</title>
+<meta name="description" content="RuStudio Modded: a Rust-native Roblox Studio for Android with a built-in MCP server, so Claude, ChatGPT or any AI app can build your game while you chat.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<meta property="og:title" content="RuStudio Modded">
+<meta property="og:description" content="Roblox Studio on Android — let your AI build the game.">
+<meta property="og:image" content="/icon.svg">
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg2: #111833;
+    --card: #141c3a;
+    --line: #243056;
+    --text: #e8ecf8;
+    --muted: #9aa5c4;
+    --orange: #ff6a1f;
+    --orange2: #ff8a3d;
+    --blue: #2f80ed;
+    --blue2: #5aa2ff;
+    --green: #22c55e;
+    --radius: 16px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 16, 32, .82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.2px; color: var(--text); }
+  .brand img { width: 34px; height: 34px; }
+  .brand small { color: var(--orange2); font-weight: 700; }
+  nav.links { display: flex; gap: 22px; margin-left: 18px; }
+  nav.links a { color: var(--muted); font-size: 15px; }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
+  .spacer { flex: 1; }
+  .lang {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg2);
+  }
+  .lang button {
+    border: 0; background: transparent; color: var(--muted); font: 600 13px/1 inherit; padding: 8px 12px;
+    border-radius: 999px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+  }
+  .lang button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .country-chip {
+    border: 1px solid var(--line); background: var(--bg2); color: var(--muted); border-radius: 999px;
+    padding: 7px 12px; font: 600 13px/1 inherit; cursor: pointer;
+  }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 56px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto; height: 640px; pointer-events: none;
+    background:
+      radial-gradient(420px 260px at 25% 40%, rgba(255, 106, 31, .22), transparent 70%),
+      radial-gradient(480px 280px at 75% 30%, rgba(47, 128, 237, .25), transparent 70%);
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg2); color: var(--muted); font-size: 13px; font-weight: 600;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.07; letter-spacing: -1.2px; margin: 18px 0 16px; }
+  h1 .o { color: var(--orange); }
+  h1 .b { color: var(--blue2); }
+  .lead { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 12px;
+    font-weight: 700; border: 1px solid transparent; cursor: pointer; font-size: 16px; color: #fff;
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn-primary { background: linear-gradient(180deg, var(--orange2), var(--orange)); box-shadow: 0 8px 24px rgba(255, 106, 31, .3); }
+  .btn-ghost { background: var(--bg2); border-color: var(--line); color: var(--text); }
+  .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 12px; min-height: 20px; }
+  .hero-art { position: relative; display: grid; place-items: center; }
+  .hero-art img { width: min(340px, 80%); filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .45)); }
+  .float-card {
+    position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    display: flex; gap: 8px; align-items: center; white-space: nowrap;
+  }
+  .float-card.a { left: 0; top: 18%; }
+  .float-card.b { right: 0; bottom: 16%; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .section-head { max-width: 680px; margin-bottom: 32px; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.6px; margin: 0 0 10px; line-height: 1.15; }
+  .sub { color: var(--muted); margin: 0; font-size: 17px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+  }
+  .card h3 { margin: 12px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .icon {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 22px;
+    background: rgba(255, 106, 31, .12); border: 1px solid rgba(255, 106, 31, .3);
+  }
+  .icon.blue { background: rgba(47, 128, 237, .12); border-color: rgba(47, 128, 237, .35); }
+
+  /* Connect */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab {
+    border: 1px solid var(--line); background: var(--bg2); color: var(--muted); padding: 10px 16px; border-radius: 10px;
+    font: 700 14px/1 inherit; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { color: var(--text); background: var(--card); border-color: var(--blue); }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 14px 16px 14px 56px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; color: var(--text);
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--blue); color: #fff;
+  }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+  code { background: #0d1430; border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+  pre {
+    background: #0d1430; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto;
+    margin: 12px 0 0; font-size: 13.5px; line-height: 1.55;
+  }
+
+  /* Tester */
+  .tester { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 8px; }
+  input[type="text"] {
+    width: 100%; background: #0d1430; color: var(--text); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .result { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); display: none; font-size: 15px; }
+  .result.ok { display: block; border-color: rgba(34, 197, 94, .5); }
+  .result.bad { display: block; border-color: rgba(255, 106, 31, .55); }
+
+  /* FAQ */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 0 0 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+
+  /* Country dialog */
+  .scrim { position: fixed; inset: 0; z-index: 50; background: rgba(3, 6, 15, .72); backdrop-filter: blur(4px); display: none; place-items: center; padding: 20px; }
+  .scrim.on { display: grid; }
+  .dialog {
+    width: min(460px, 100%); background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+  }
+  .dialog h3 { margin: 0 0 6px; font-size: 21px; }
+  .dialog p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+  .choices { display: grid; gap: 10px; }
+  .choice {
+    display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 14px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); color: var(--text); font: 600 16px/1.3 inherit; text-align: left;
+  }
+  .choice:hover { border-color: var(--blue); }
+  .choice .flag { font-size: 28px; line-height: 1; }
+  .choice .hint { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
+  .choice .tag { margin-left: auto; font-size: 12px; color: var(--green); font-weight: 700; display: none; }
+  .choice.detected { border-color: var(--green); }
+  .choice.detected .tag { display: inline; }
+
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { order: -1; }
+    .hero-art img { width: 200px; }
+    .float-card { display: none; }
+    .grid3 { grid-template-columns: 1fr; }
+    nav.links { display: none; }
+    .tester { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .country-chip { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="/icon.svg" alt="" width="34" height="34">RuStudio <small>Modded</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#connect" data-i18n="nav.connect">Connect AI</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="country-chip" id="countryChip" type="button" aria-haspopup="dialog"></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="tr" aria-pressed="false">🇹🇷 TR</button>
+      <button type="button" data-lang="en" aria-pressed="true">🇺🇸 EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.badge">MCP relay online</span></span>
+        <h1 data-i18n-html="hero.title">Roblox Studio on <span class="o">Android</span>.<br>Your <span class="b">AI</span> builds the game.</h1>
+        <p class="lead" data-i18n="hero.lead">RuStudio Modded is a Rust-native Roblox Studio for phones and tablets. Connect Claude, ChatGPT or any MCP app and keep chatting while it edits, scripts and play-tests your place — even with RuStudio in the background.</p>
+        <div class="cta">
+          <a class="btn btn-primary" id="dl" href="#" aria-disabled="true"><span aria-hidden="true">⬇</span><span data-i18n="hero.download">Download APK</span></a>
+          <a class="btn btn-ghost" href="#connect" data-i18n="hero.connect">Connect your AI</a>
+        </div>
+        <div class="meta" id="dlMeta" aria-live="polite"></div>
+      </div>
+      <div class="hero-art">
+        <img src="/icon.svg" alt="RuStudio logo" width="340" height="340">
+        <div class="float-card a"><span>🤖</span><span data-i18n="hero.float1">Claude · ChatGPT · Cursor</span></div>
+        <div class="float-card b"><span>⚡</span><span data-i18n="hero.float2">Smooth on Mali & MediaTek</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="feat.title">Everything Studio does, in your pocket</h2>
+        <p class="sub" data-i18n="feat.sub">A full editor and player written in Rust, tuned for phones.</p>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="icon">🦀</div><h3 data-i18n="feat.1.t">Native, not a stream</h3><p data-i18n="feat.1.d">Explorer, Properties, scripts with Luau IntelliSense, terrain, animation and Team Create run on the device.</p></div>
+        <div class="card"><div class="icon blue">🔌</div><h3 data-i18n="feat.2.t">Built-in MCP server</h3><p data-i18n="feat.2.d">One permanent link works in Claude, ChatGPT and every MCP client. No sign-in, no port forwarding, no PC.</p></div>
+        <div class="card"><div class="icon">🌙</div><h3 data-i18n="feat.3.t">Keeps working in the background</h3><p data-i18n="feat.3.d">Switch to your AI app: RuStudio keeps the connection alive and applies its edits while you chat.</p></div>
+        <div class="card"><div class="icon blue">⚡</div><h3 data-i18n="feat.4.t">Smooth fullscreen play</h3><p data-i18n="feat.4.d">Automatic quality, vsync and a 720p-class 3D view on Mali / MediaTek phones: no more stutter when you press Play.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3 data-i18n="feat.5.t">Private by design</h3><p data-i18n="feat.5.d">Your link's secret code encrypts what the relay stores; without it, nothing can be read.</p></div>
+        <div class="card"><div class="icon blue">🔄</div><h3 data-i18n="feat.6.t">Updates in the app</h3><p data-i18n="feat.6.d">New releases arrive inside RuStudio and install in a tap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="con.title">Connect your AI in a minute</h2>
+        <p class="sub" data-i18n="con.sub">First get your link from RuStudio, then add it to your AI app as a custom connector.</p>
+      </div>
+
+      <ol class="steps" style="margin-bottom:22px">
+        <li data-i18n-html="con.s1">Open RuStudio and tap <b>MCP</b> in the top bar.</li>
+        <li data-i18n-html="con.s2">Turn on <b>Public access</b>. RuStudio asks once for notifications and battery access: allow both so it stays connected in the background.</li>
+        <li data-i18n-html="con.s3">Copy your <b>permanent link</b>. It looks like <code>https://rustudio-modded.vercel.app/api/mcp/…</code> — keep it secret, it is your key.</li>
+      </ol>
+
+      <div class="tabs" role="tablist" aria-label="AI apps">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-claude" id="t-claude">Claude</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-chatgpt" id="t-chatgpt">ChatGPT</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-other" id="t-other" data-i18n="con.other">Other apps</button>
+      </div>
+
+      <div class="panel on" role="tabpanel" id="p-claude" aria-labelledby="t-claude">
+        <ol class="steps">
+          <li data-i18n-html="con.claude.1">In Claude (web, desktop or mobile) open <b>Settings → Connectors</b>.</li>
+          <li data-i18n-html="con.claude.2">Choose <b>Add custom connector</b>, name it <b>RuStudio</b> and paste your link. Leave the OAuth fields empty.</li>
+          <li data-i18n-html="con.claude.3">In a chat, enable RuStudio from the tools menu and ask: <i>“Build me an obby with 10 stages.”</i></li>
+        </ol>
+      </div>
+      <div class="panel" role="tabpanel" id="p-chatgpt" aria-labelledby="t-chatgpt">
+        <ol class="steps">
+          <li data-i18n-html="con.gpt.1">In ChatGPT open <b>Settings → Apps &amp; Connectors → Advanced</b> and turn on <b>Developer mode</b>.</li>
+          <li data-i18n-html="con.gpt.2">Back in <b>Apps &amp; Connectors</b> choose <b>Create</b>, paste your link as the MCP server URL and pick <b>No authentication</b>.</li>
+          <li data-i18n-html="con.gpt.3">In a new chat, add RuStudio from the <b>+</b> menu and tell it what to build.</li>
+        </ol>
+        <p class="sub" style="margin-top:12px" data-i18n-html="con.gpt.free">Free account? Create a <b>Custom GPT</b> → Configure → Actions → <b>Import from URL</b>: <code>https://rustudio-modded.vercel.app/api/gpt/openapi.json</code>, then paste your Connect Code in the chat.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p-other" aria-labelledby="t-other">
+        <p class="sub" data-i18n="con.other.d">Claude Code, Cursor, VS Code, Windsurf, LM Studio, Gemini CLI and any client that supports remote (Streamable HTTP) MCP servers:</p>
+<pre><code class="mono">{
+  "mcpServers": {
+    "rustudio": {
+      "type": "http",
+      "url": "https://rustudio-modded.vercel.app/api/mcp/YOUR_CODE"
+    }
+  }
+}</code></pre>
+        <p class="sub" style="margin-top:12px" data-i18n-html="con.other.cli">Claude Code: <code>claude mcp add --transport http rustudio https://rustudio-modded.vercel.app/api/mcp/YOUR_CODE</code></p>
+      </div>
+
+      <div class="card" style="margin-top:28px">
+        <h3 style="margin-top:0" data-i18n="test.title">Check your link</h3>
+        <p data-i18n="test.d">Paste your permanent link to see whether RuStudio answers right now. It is only sent to this site.</p>
+        <form class="tester" id="tester" autocomplete="off">
+          <input type="text" id="testUrl" spellcheck="false" aria-label="MCP link" placeholder="https://rustudio-modded.vercel.app/api/mcp/…">
+          <button class="btn btn-ghost" type="submit" id="testBtn" data-i18n="test.btn">Test connection</button>
+        </form>
+        <div class="result" id="testResult" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="faq.title">Questions</h2></div>
+      <details><summary data-i18n="faq.1.q">Does RuStudio need to stay open?</summary><p data-i18n="faq.1.a">No. With Public access on, it keeps a small notification and stays reachable while you use your AI app. Don't swipe it away from Recents.</p></details>
+      <details><summary data-i18n="faq.2.q">Is my link safe to share?</summary><p data-i18n="faq.2.a">No — anyone with the link can edit your place. If it leaks, tap “New code” in RuStudio's MCP panel; the old link stops working.</p></details>
+      <details><summary data-i18n="faq.3.q">The AI says RuStudio is offline.</summary><p data-i18n="faq.3.a">Open RuStudio, check that Public access is on and that the phone has internet, then try again. Battery savers on some phones close apps: allow RuStudio to run in the background.</p></details>
+      <details><summary data-i18n="faq.4.q">Can it take screenshots in the background?</summary><p data-i18n="faq.4.a">Screenshots need the app on screen. Everything else — the tree, properties, scripts, Luau, Play, Output — works in the background.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> RuStudio Modded · <span data-i18n="foot.note">Not affiliated with Roblox Corporation.</span></span>
+    <span><a href="/api/health">Status</a> · <a id="repoLink" href="#" hidden>GitHub</a></span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="dialog">
+    <h3 id="dlgTitle" data-i18n="dlg.title">Where are you?</h3>
+    <p data-i18n="dlg.d">We set the language from your country. You can change it any time at the top.</p>
+    <div class="choices">
+      <button class="choice" type="button" data-country="TR"><span class="flag">🇹🇷</span><span>Türkiye<span class="hint">Türkçe</span></span><span class="tag" data-i18n="dlg.detected">Detected</span></button>
+      <button class="choice" type="button" data-country="US"><span class="flag">🇺🇸</span><span>United States<span class="hint">English</span></span><span class="tag" data-i18n="dlg.detected">Detected</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var I18N = {
+    en: {
+      "nav.features": "Features", "nav.connect": "Connect AI", "nav.faq": "FAQ",
+      "hero.badge": "MCP relay online",
+      "hero.title": 'Roblox Studio on <span class="o">Android</span>.<br>Your <span class="b">AI</span> builds the game.',
+      "hero.lead": "RuStudio Modded is a Rust-native Roblox Studio for phones and tablets. Connect Claude, ChatGPT or any MCP app and keep chatting while it edits, scripts and play-tests your place — even with RuStudio in the background.",
+      "hero.download": "Download APK", "hero.connect": "Connect your AI",
+      "hero.float1": "Claude · ChatGPT · Cursor", "hero.float2": "Smooth on Mali & MediaTek",
+      "dl.latest": "Latest: {tag} · {size}", "dl.soon": "Downloads appear here with the first release.", "dl.all": "All releases",
+      "feat.title": "Everything Studio does, in your pocket", "feat.sub": "A full editor and player written in Rust, tuned for phones.",
+      "feat.1.t": "Native, not a stream", "feat.1.d": "Explorer, Properties, scripts with Luau IntelliSense, terrain, animation and Team Create run on the device.",
+      "feat.2.t": "Built-in MCP server", "feat.2.d": "One permanent link works in Claude, ChatGPT and every MCP client. No sign-in, no port forwarding, no PC.",
+      "feat.3.t": "Keeps working in the background", "feat.3.d": "Switch to your AI app: RuStudio keeps the connection alive and applies its edits while you chat.",
+      "feat.4.t": "Smooth fullscreen play", "feat.4.d": "Automatic quality, vsync and a 720p-class 3D view on Mali / MediaTek phones: no more stutter when you press Play.",
+      "feat.5.t": "Private by design", "feat.5.d": "Your link's secret code encrypts what the relay stores; without it, nothing can be read.",
+      "feat.6.t": "Updates in the app", "feat.6.d": "New releases arrive inside RuStudio and install in a tap.",
+      "con.title": "Connect your AI in a minute", "con.sub": "First get your link from RuStudio, then add it to your AI app as a custom connector.",
+      "con.s1": "Open RuStudio and tap <b>MCP</b> in the top bar.",
+      "con.s2": "Turn on <b>Public access</b>. RuStudio asks once for notifications and battery access: allow both so it stays connected in the background.",
+      "con.s3": "Copy your <b>permanent link</b>. It looks like <code>https://rustudio-modded.vercel.app/api/mcp/…</code> — keep it secret, it is your key.",
+      "con.other": "Other apps",
+      "con.claude.1": "In Claude (web, desktop or mobile) open <b>Settings → Connectors</b>.",
+      "con.claude.2": "Choose <b>Add custom connector</b>, name it <b>RuStudio</b> and paste your link. Leave the OAuth fields empty.",
+      "con.claude.3": "In a chat, enable RuStudio from the tools menu and ask: <i>“Build me an obby with 10 stages.”</i>",
+      "con.gpt.1": "In ChatGPT open <b>Settings → Apps &amp; Connectors → Advanced</b> and turn on <b>Developer mode</b>.",
+      "con.gpt.2": "Back in <b>Apps &amp; Connectors</b> choose <b>Create</b>, paste your link as the MCP server URL and pick <b>No authentication</b>.",
+      "con.gpt.3": "In a new chat, add RuStudio from the <b>+</b> menu and tell it what to build.",
+      "con.gpt.free": "Free account? Create a <b>Custom GPT</b> → Configure → Actions → <b>Import from URL</b>: <code>https://rustudio-modded.vercel.app/api/gpt/openapi.json</code>, then paste your Connect Code in the chat.",
+      "con.other.d": "Claude Code, Cursor, VS Code, Windsurf, LM Studio, Gemini CLI and any client that supports remote (Streamable HTTP) MCP servers:",
+      "con.other.cli": "Claude Code: <code>claude mcp add --transport http rustudio https://rustudio-modded.vercel.app/api/mcp/YOUR_CODE</code>",
+      "test.title": "Check your link", "test.d": "Paste your permanent link to see whether RuStudio answers right now. It is only sent to this site.",
+      "test.btn": "Test connection", "test.wait": "Checking…",
+      "test.ok": "✅ RuStudio answered{place}. Your AI app can use this link.",
+      "test.off": "⚠️ RuStudio is offline. Open the app, turn on Public access, and keep the phone online.",
+      "test.bad": "That doesn't look like a RuStudio link. Copy it again from the MCP panel.",
+      "faq.title": "Questions",
+      "faq.1.q": "Does RuStudio need to stay open?", "faq.1.a": "No. With Public access on, it keeps a small notification and stays reachable while you use your AI app. Don't swipe it away from Recents.",
+      "faq.2.q": "Is my link safe to share?", "faq.2.a": "No — anyone with the link can edit your place. If it leaks, tap “New code” in RuStudio's MCP panel; the old link stops working.",
+      "faq.3.q": "The AI says RuStudio is offline.", "faq.3.a": "Open RuStudio, check that Public access is on and that the phone has internet, then try again. Battery savers on some phones close apps: allow RuStudio to run in the background.",
+      "faq.4.q": "Can it take screenshots in the background?", "faq.4.a": "Screenshots need the app on screen. Everything else — the tree, properties, scripts, Luau, Play, Output — works in the background.",
+      "foot.note": "Not affiliated with Roblox Corporation.",
+      "dlg.title": "Where are you?", "dlg.d": "We set the language from your country. You can change it any time at the top.", "dlg.detected": "Detected",
+      "chip": "{flag} {name}", "country.TR": "Türkiye", "country.US": "United States"
+    },
+    tr: {
+      "nav.features": "Özellikler", "nav.connect": "Yapay zekâ bağla", "nav.faq": "SSS",
+      "hero.badge": "MCP köprüsü çevrim içi",
+      "hero.title": '<span class="o">Android</span>’de Roblox Studio.<br>Oyunu <span class="b">yapay zekân</span> yapsın.',
+      "hero.lead": "RuStudio Modded, telefon ve tabletler için Rust ile yazılmış yerel bir Roblox Studio. Claude, ChatGPT ya da herhangi bir MCP uygulamasını bağla; sen sohbet ederken haritanı düzenlesin, script yazsın, test etsin — RuStudio arka plandayken bile.",
+      "hero.download": "APK indir", "hero.connect": "Yapay zekânı bağla",
+      "hero.float1": "Claude · ChatGPT · Cursor", "hero.float2": "Mali ve MediaTek’te akıcı",
+      "dl.latest": "Son sürüm: {tag} · {size}", "dl.soon": "İlk sürüm yayınlanınca indirme burada görünecek.", "dl.all": "Tüm sürümler",
+      "feat.title": "Studio’nun yaptığı her şey cebinde", "feat.sub": "Rust ile yazılmış, telefona göre ayarlanmış tam bir editör ve oynatıcı.",
+      "feat.1.t": "Yayın değil, gerçek uygulama", "feat.1.d": "Explorer, Properties, Luau IntelliSense’li scriptler, arazi, animasyon ve Team Create cihazda çalışır.",
+      "feat.2.t": "Dahili MCP sunucusu", "feat.2.d": "Tek bir kalıcı bağlantı Claude, ChatGPT ve tüm MCP uygulamalarında çalışır. Giriş yok, port açma yok, bilgisayar yok.",
+      "feat.3.t": "Arka planda çalışmaya devam eder", "feat.3.d": "Yapay zekâ uygulamana geç: RuStudio bağlantıyı açık tutar ve sen sohbet ederken düzenlemeleri uygular.",
+      "feat.4.t": "Akıcı tam ekran oyun", "feat.4.d": "Mali / MediaTek telefonlarda otomatik kalite, vsync ve 720p sınıfı 3D görüntü: Oyna’ya basınca artık kasma yok.",
+      "feat.5.t": "Gizlilik öncelikli", "feat.5.d": "Köprünün sakladığı bilgiler bağlantındaki gizli kodla şifrelenir; o kod olmadan hiçbir şey okunamaz.",
+      "feat.6.t": "Uygulama içi güncelleme", "feat.6.d": "Yeni sürümler RuStudio’nun içine gelir, tek dokunuşla kurulur.",
+      "con.title": "Yapay zekânı bir dakikada bağla", "con.sub": "Önce RuStudio’dan bağlantını al, sonra yapay zekâ uygulamana özel bağlayıcı (custom connector) olarak ekle.",
+      "con.s1": "RuStudio’yu aç, üst çubukta <b>MCP</b>’ye dokun.",
+      "con.s2": "<b>Public access</b>’i aç. RuStudio bir kez bildirim ve pil izni ister: arka planda bağlı kalması için ikisine de izin ver.",
+      "con.s3": "<b>Kalıcı bağlantını</b> kopyala. Şuna benzer: <code>https://rustudio-modded.vercel.app/api/mcp/…</code> — kimseyle paylaşma, bu senin anahtarın.",
+      "con.other": "Diğer uygulamalar",
+      "con.claude.1": "Claude’da (web, masaüstü ya da mobil) <b>Ayarlar → Bağlayıcılar</b>’ı aç.",
+      "con.claude.2": "<b>Özel bağlayıcı ekle</b>’yi seç, adını <b>RuStudio</b> koy ve bağlantını yapıştır. OAuth alanlarını boş bırak.",
+      "con.claude.3": "Bir sohbette araçlar menüsünden RuStudio’yu aç ve iste: <i>“Bana 10 bölümlük bir obby yap.”</i>",
+      "con.gpt.1": "ChatGPT’de <b>Ayarlar → Uygulamalar ve Bağlayıcılar → Gelişmiş</b>’i aç ve <b>Geliştirici modu</b>nu etkinleştir.",
+      "con.gpt.2": "<b>Uygulamalar ve Bağlayıcılar</b>’a dön, <b>Oluştur</b>’u seç, bağlantını MCP sunucu adresi olarak yapıştır ve <b>Kimlik doğrulama yok</b>’u seç.",
+      "con.gpt.3": "Yeni bir sohbette <b>+</b> menüsünden RuStudio’yu ekle ve ne yapacağını söyle.",
+      "con.gpt.free": "Ücretsiz hesap mı? Bir <b>Özel GPT</b> oluştur → Yapılandır → Eylemler → <b>URL’den içe aktar</b>: <code>https://rustudio-modded.vercel.app/api/gpt/openapi.json</code>, sonra Connect Code’unu sohbete yapıştır.",
+      "con.other.d": "Claude Code, Cursor, VS Code, Windsurf, LM Studio, Gemini CLI ve uzak (Streamable HTTP) MCP sunucularını destekleyen her uygulama:",
+      "con.other.cli": "Claude Code: <code>claude mcp add --transport http rustudio https://rustudio-modded.vercel.app/api/mcp/KODUN</code>",
+      "test.title": "Bağlantını kontrol et", "test.d": "RuStudio’nun şu an yanıt verip vermediğini görmek için kalıcı bağlantını yapıştır. Yalnızca bu siteye gönderilir.",
+      "test.btn": "Bağlantıyı test et", "test.wait": "Kontrol ediliyor…",
+      "test.ok": "✅ RuStudio yanıt verdi{place}. Yapay zekâ uygulaman bu bağlantıyı kullanabilir.",
+      "test.off": "⚠️ RuStudio çevrim dışı. Uygulamayı aç, Public access’i aç ve telefonun internete bağlı olduğundan emin ol.",
+      "test.bad": "Bu bir RuStudio bağlantısına benzemiyor. MCP panelinden tekrar kopyala.",
+      "faq.title": "Sık sorulanlar",
+      "faq.1.q": "RuStudio açık mı kalmalı?", "faq.1.a": "Hayır. Public access açıkken küçük bir bildirim gösterir ve sen yapay zekâ uygulamanı kullanırken ulaşılabilir kalır. Sadece son uygulamalardan kaydırıp kapatma.",
+      "faq.2.q": "Bağlantımı paylaşabilir miyim?", "faq.2.a": "Hayır — bağlantıya sahip olan herkes haritanı düzenleyebilir. Sızarsa RuStudio’nun MCP panelinde “New code”a dokun; eski bağlantı çalışmayı bırakır.",
+      "faq.3.q": "Yapay zekâ RuStudio’nun çevrim dışı olduğunu söylüyor.", "faq.3.a": "RuStudio’yu aç, Public access’in açık ve telefonun internete bağlı olduğunu kontrol et, sonra tekrar dene. Bazı telefonların pil tasarrufu uygulamaları kapatır: RuStudio’ya arka planda çalışma izni ver.",
+      "faq.4.q": "Arka plandayken ekran görüntüsü alabilir mi?", "faq.4.a": "Ekran görüntüsü için uygulamanın ekranda olması gerekir. Geri kalan her şey — ağaç, özellikler, scriptler, Luau, Oyna, Output — arka planda çalışır.",
+      "foot.note": "Roblox Corporation ile bağlantılı değildir.",
+      "dlg.title": "Neredesin?", "dlg.d": "Dili ülkene göre ayarlıyoruz. İstediğin zaman üstten değiştirebilirsin.", "dlg.detected": "Algılandı",
+      "chip": "{flag} {name}", "country.TR": "Türkiye", "country.US": "Amerika"
+    }
+  };
+  var FLAGS = { TR: "🇹🇷", US: "🇺🇸" };
+  var LANG_OF = { TR: "tr", US: "en" };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var lang = store.get("rs_lang") || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+  var country = store.get("rs_country");
+  var release = null;
+
+  function t(key, vars) {
+    var s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
+    return s;
+  }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    var chip = document.getElementById("countryChip");
+    var c = country || (lang === "tr" ? "TR" : "US");
+    chip.textContent = t("chip", { flag: FLAGS[c] || "🌐", name: t("country." + c) });
+    renderRelease();
+  }
+
+  function setLang(l) { lang = l; store.set("rs_lang", l); apply(); }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+
+  // Country dialog: first visit (from the IP's country), or the chip.
+  var scrim = document.getElementById("scrim");
+  function openDialog(detected) {
+    document.querySelectorAll(".choice").forEach(function (b) {
+      b.classList.toggle("detected", b.dataset.country === detected);
+    });
+    scrim.classList.add("on");
+    var first = document.querySelector('.choice[data-country="' + (detected || "TR") + '"]') || document.querySelector(".choice");
+    first.focus();
+  }
+  function closeDialog() { scrim.classList.remove("on"); }
+  document.querySelectorAll(".choice").forEach(function (b) {
+    b.addEventListener("click", function () {
+      country = b.dataset.country;
+      store.set("rs_country", country);
+      setLang(LANG_OF[country] || "en");
+      closeDialog();
+    });
+  });
+  scrim.addEventListener("keydown", function (e) { if (e.key === "Escape" && country) closeDialog(); });
+  scrim.addEventListener("click", function (e) { if (e.target === scrim && country) closeDialog(); });
+  document.getElementById("countryChip").addEventListener("click", function () { openDialog(country); });
+
+  if (!country) {
+    fetch("/api/geo").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (g) {
+      var detected = g && g.country === "TR" ? "TR" : g && g.country === "US" ? "US" : (lang === "tr" ? "TR" : "US");
+      if (!store.get("rs_lang")) { lang = LANG_OF[detected]; apply(); }
+      openDialog(detected);
+    });
+  }
+
+  // Tabs
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (x) {
+        var on = x === tab;
+        x.setAttribute("aria-selected", String(on));
+        document.getElementById(x.getAttribute("aria-controls")).classList.toggle("on", on);
+      });
+    });
+  });
+
+  // Latest release (through this site's update feed, /api/release).
+  function fmtSize(n) { return n ? (n / 1048576).toFixed(1) + " MB" : ""; }
+  function pickApk(assets) {
+    var apks = (assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
+    return apks.find(function (a) { return /arm64-v8a/i.test(a.name); })
+      || apks.find(function (a) { return /universal/i.test(a.name); })
+      || apks[0] || null;
+  }
+  function renderRelease() {
+    var dl = document.getElementById("dl"), meta = document.getElementById("dlMeta"), repo = document.getElementById("repoLink");
+    if (!release) { meta.textContent = t("dl.soon"); return; }
+    var apk = pickApk(release.assets);
+    if (apk) { dl.href = apk.browser_download_url; dl.removeAttribute("aria-disabled"); }
+    meta.innerHTML = "";
+    meta.appendChild(document.createTextNode(t("dl.latest", { tag: release.tag_name || "", size: apk ? fmtSize(apk.size) : "" }) + " · "));
+    var all = document.createElement("a");
+    all.href = release.html_url ? release.html_url.replace(/\/tag\/.*$/, "") : "#";
+    all.textContent = t("dl.all");
+    meta.appendChild(all);
+    if (release.html_url) { repo.href = release.html_url.replace(/\/releases\/.*$/, ""); repo.hidden = false; }
+  }
+  fetch("/api/release").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (rel) { release = rel && rel.tag_name ? rel : null; renderRelease(); });
+
+  // Link tester
+  var CODE_RE = /^[A-Za-z0-9_-]{32,256}$/;
+  document.getElementById("tester").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var raw = document.getElementById("testUrl").value.trim();
+    var out = document.getElementById("testResult"), btn = document.getElementById("testBtn");
+    var m = raw.match(/\/(?:api\/)?mcp\/([A-Za-z0-9_-]+)\/?$/);
+    var code = m ? m[1] : (CODE_RE.test(raw) ? raw : "");
+    out.className = "result";
+    if (!CODE_RE.test(code)) { out.textContent = t("test.bad"); out.className = "result bad"; return; }
+    btn.setAttribute("aria-disabled", "true"); btn.textContent = t("test.wait");
+    fetch("/api/mcp/" + code, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "rustudio-modded-site", version: "1.0" } } })
+    }).then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        var ok = j && j.result && j.result.serverInfo;
+        if (ok) {
+          var title = (j.result.instructions || "").match(/"([^"]+)"\)/);
+          out.textContent = t("test.ok", { place: title ? " — " + title[1] : "" });
+          out.className = "result ok";
+        } else { out.textContent = t("test.off"); out.className = "result bad"; }
+      })
+      .catch(function () { out.textContent = t("test.off"); out.className = "result bad"; })
+      .then(function () { btn.removeAttribute("aria-disabled"); btn.textContent = t("test.btn"); });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  apply();
+})();
+</script>
+</body>
+</html>
